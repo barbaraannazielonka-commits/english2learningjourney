@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English 2 – In-Depth Study Project: Learning Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #faf7f2;
+    --gold: #c9a84c;
+    --rust: #c0533a;
+    --teal: #2a7c8a;
+    --sage: #5a8a6a;
+    --lavender: #6b6faa;
+    --pale: #f0ebe2;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+    position: relative;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .header h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .header .subtitle {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #666;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .header-rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .header-rule span { width: 60px; height: 1px; background: var(--gold); display: block; }
+  .header-rule .diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── CURRICULUM BANNER ── */
+  .curriculum-banner {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 4px;
+    padding: 18px 24px;
+    margin-bottom: 52px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .curriculum-banner::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+  .curriculum-banner .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.6;
+    flex-shrink: 0;
+    margin-top: -6px;
+  }
+  .curriculum-banner p {
+    font-size: 13px;
+    line-height: 1.7;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .curriculum-banner .source {
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── JOURNEY CONTAINER ── */
+  .journey {
+    position: relative;
+  }
+
+  /* vertical spine */
+  .journey::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--gold) 0px,
+      var(--gold) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+    opacity: 0.5;
+  }
+
+  /* ── PHASE ── */
+  .phase {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    margin-bottom: 40px;
+    align-items: start;
+    gap: 0;
+    animation: fadeUp 0.5s ease both;
+  }
+  .phase:nth-child(1) { animation-delay: 0.05s; }
+  .phase:nth-child(2) { animation-delay: 0.12s; }
+  .phase:nth-child(3) { animation-delay: 0.19s; }
+  .phase:nth-child(4) { animation-delay: 0.26s; }
+  .phase:nth-child(5) { animation-delay: 0.33s; }
+  .phase:nth-child(6) { animation-delay: 0.40s; }
+  .phase:nth-child(7) { animation-delay: 0.47s; }
+  .phase:nth-child(8) { animation-delay: 0.54s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Even phases: card on right side */
+  .phase.right .card { grid-column: 3; }
+  .phase.right .node-col { grid-column: 2; }
+  .phase.right .spacer { grid-column: 1; }
+
+  /* Odd phases: card on left side */
+  .phase.left .card { grid-column: 1; text-align: right; }
+  .phase.left .node-col { grid-column: 2; }
+  .phase.left .spacer { grid-column: 3; }
+
+  .node-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 8px;
+  }
+
+  .node {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+
+  .card {
+    background: white;
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    border-top: 3px solid;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  }
+
+  .phase.left .card { margin-right: 10px; }
+  .phase.right .card { margin-left: 10px; }
+
+  .card .phase-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+  .card p {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #444;
+    font-weight: 300;
+  }
+  .card .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .phase.left .card .tag-row { justify-content: flex-end; }
+  .tag {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .card .time-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: var(--pale);
+    color: #666;
+  }
+
+  /* Color themes per phase */
+  .p1 .node  { background: var(--teal); }
+  .p1 .card  { border-color: var(--teal); }
+  .p1 .phase-label { color: var(--teal); }
+  .p1 .tag   { background: #e0f2f5; color: var(--teal); }
+
+  .p2 .node  { background: var(--gold); }
+  .p2 .card  { border-color: var(--gold); }
+  .p2 .phase-label { color: var(--gold); }
+  .p2 .tag   { background: #fdf4e0; color: #8a6a10; }
+
+  .p3 .node  { background: var(--rust); }
+  .p3 .card  { border-color: var(--rust); }
+  .p3 .phase-label { color: var(--rust); }
+  .p3 .tag   { background: #fde8e3; color: var(--rust); }
+
+  .p4 .node  { background: var(--lavender); }
+  .p4 .card  { border-color: var(--lavender); }
+  .p4 .phase-label { color: var(--lavender); }
+  .p4 .tag   { background: #ededf8; color: var(--lavender); }
+
+  .p5 .node  { background: var(--sage); }
+  .p5 .card  { border-color: var(--sage); }
+  .p5 .phase-label { color: var(--sage); }
+  .p5 .tag   { background: #e4f1e8; color: var(--sage); }
+
+  .p6 .node  { background: var(--teal); }
+  .p6 .card  { border-color: var(--teal); }
+  .p6 .phase-label { color: var(--teal); }
+  .p6 .tag   { background: #e0f2f5; color: var(--teal); }
+
+  .p7 .node  { background: var(--rust); }
+  .p7 .card  { border-color: var(--rust); }
+  .p7 .phase-label { color: var(--rust); }
+  .p7 .tag   { background: #fde8e3; color: var(--rust); }
+
+  .p8 .node  { background: var(--gold); }
+  .p8 .card  { border-color: var(--gold); }
+  .p8 .phase-label { color: var(--gold); }
+  .p8 .tag   { background: #fdf4e0; color: #8a6a10; }
+
+  /* ── CRITERIA TABLE ── */
+  .criteria-section {
+    margin-top: 64px;
+    animation: fadeUp 0.5s ease 0.6s both;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .section-head .line { flex: 1; height: 1px; background: var(--gold); opacity: 0.5; }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .crit-card {
+    background: white;
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 3px solid;
+    transition: transform 0.2s;
+  }
+  .crit-card:hover { transform: translateY(-2px); }
+  .crit-card .crit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .crit-card h4 { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .crit-card p  { font-size: 11.5px; color: #555; line-height: 1.6; font-weight: 300; }
+  .c1 { border-color: var(--teal); }   .c1 .crit-num { color: var(--teal); }
+  .c2 { border-color: var(--gold); }   .c2 .crit-num { color: var(--gold); }
+  .c3 { border-color: var(--rust); }   .c3 .crit-num { color: var(--rust); }
+  .c4 { border-color: var(--lavender); } .c4 .crit-num { color: var(--lavender); }
+  .c5 { border-color: var(--sage); }   .c5 .crit-num { color: var(--sage); }
+
+  /* ── SOURCES REQUIREMENTS ── */
+  .sources-section {
+    margin-top: 48px;
+    animation: fadeUp 0.5s ease 0.7s both;
+  }
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .src-box {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 6px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .src-box .src-icon { font-size: 22px; margin-bottom: 8px; }
+  .src-box h4 { font-size: 12px; font-weight: 500; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .src-box p  { font-size: 11px; color: #aaa; font-weight: 300; line-height: 1.5; }
+
+  /* ── FOOTER / TOOL BOX ── */
+  .tool-footer {
+    margin-top: 52px;
+    background: linear-gradient(135deg, var(--teal), #1a5f6e);
+    border-radius: 8px;
+    padding: 28px 32px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    animation: fadeUp 0.5s ease 0.8s both;
+  }
+  .tool-footer .icon { font-size: 36px; flex-shrink: 0; }
+  .tool-footer h3 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 6px; }
+  .tool-footer p  { font-size: 12.5px; opacity: 0.85; font-weight: 300; line-height: 1.6; }
+  .tool-footer a  {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .tool-footer a:hover { background: #e0bc60; }
+
+  /* ── SLIDE STRUCTURE MINI-MAP ── */
+  .slides-section {
+    margin-top: 48px;
+    animation: fadeUp 0.5s ease 0.75s both;
+  }
+  .slides-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .slide-chip {
+    flex: 1;
+    min-width: 90px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 3px solid;
+    font-size: 11px;
+  }
+  .slide-chip .slide-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    opacity: 0.2;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .slide-chip p { font-size: 10.5px; color: #444; font-weight: 400; line-height: 1.4; }
+  .sl1 { border-color: var(--teal); }   .sl1 .slide-num { color: var(--teal); }
+  .sl2 { border-color: var(--gold); }   .sl2 .slide-num { color: var(--gold); }
+  .sl3 { border-color: var(--rust); }   .sl3 .slide-num { color: var(--rust); }
+  .sl4 { border-color: var(--lavender); } .sl4 .slide-num { color: var(--lavender); }
+  .sl5 { border-color: var(--sage); }   .sl5 .slide-num { color: var(--sage); }
+
+  /* responsive */
+  @media (max-width: 640px) {
+    .journey::before { left: 28px; transform: none; }
+    .phase { grid-template-columns: 56px 1fr; }
+    .phase.left .card,
+    .phase.right .card { grid-column: 2; text-align: left; margin: 0; }
+    .phase.left .node-col,
+    .phase.right .node-col { grid-column: 1; }
+    .phase.left .spacer,
+    .phase.right .spacer { display: none; }
+    .phase.left .card .tag-row { justify-content: flex-start; }
+    .tool-footer { flex-direction: column; }
+    .slides-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="eyebrow">English 2</div>
+    <h1>Your <em>In-Depth Study Project</em><br>Learning Journey</h1>
+    <p class="subtitle">10 lessons · 10-minute oral presentation · APA reference list</p>
+    <div class="header-rule">
+      <span></span><div class="diamond"></div><span></span>
+    </div>
+  </header>
+
+  <!-- CURRICULUM QUOTE -->
+  <div class="curriculum-banner">
+    <div class="quote-mark">"</div>
+    <div>
+      <p>The pupil is expected to explore and present at least one self-chosen topic from English 2 with critical use of English language texts and other sources.</p>
+      <span class="source">Competence Aim</span>
+    </div>
+  </div>
+
+  <!-- JOURNEY PHASES -->
+  <div class="journey">
+
+    <!-- PHASE 1 -->
+    <div class="phase right p1">
+      <div class="spacer"></div>
+      <div class="node-col"><div class="node">1</div></div>
+      <div class="card">
+        <div class="time-badge">Lesson 1</div>
+        <div class="phase-label">Explore &amp; Choose</div>
+        <h3>Pick Your Topic</h3>
+        <p>Browse the topic menu or design your own. Move out of your comfort zone — pick something where you can build a real thesis, not just share what you already know.</p>
+        <div class="tag-row">
+          <span class="tag">Self-chosen topic</span>
+          <span class="tag">Topic menu</span>
+          <span class="tag">Comfort zone ↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase left p2">
+      <div class="card">
+        <div class="time-badge">Lesson 2</div>
+        <div class="phase-label">Focus</div>
+        <h3>Craft Your Thesis Statement</h3>
+        <p>Write one clear, arguable claim. A strong thesis gives your presentation direction and makes it easy to choose relevant sources. Slide 1 = Title + Thesis.</p>
+        <div class="tag-row">
+          <span class="tag">Thesis statement</span>
+          <span class="tag">Arguable claim</span>
+          <span class="tag">Slide 1</span>
+        </div>
+      </div>
+      <div class="node-col"><div class="node">2</div></div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase right p3">
+      <div class="spacer"></div>
+      <div class="node-col"><div class="node">3</div></div>
+      <div class="card">
+        <div class="time-badge">Lessons 2–3</div>
+        <div class="phase-label">Gather</div>
+        <h3>Find &amp; Evaluate Sources</h3>
+        <p>Collect at least 10 pages across 3–4 source types. Know the difference between reliable and unreliable sources. At least one source must be in English only.</p>
+        <div class="tag-row">
+          <span class="tag">Literary text</span>
+          <span class="tag">Non-fiction</span>
+          <span class="tag">Digital source</span>
+          <span class="tag">≥10 pages</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase left p4">
+      <div class="card">
+        <div class="time-badge">Lessons 3–5</div>
+        <div class="phase-label">Read Critically</div>
+        <h3>Analyse &amp; Take Notes</h3>
+        <p>Read closely. Highlight evidence that supports or challenges your thesis. Note quotations, statistics and paraphrases — you must cite these in-text on your slides or speaker notes.</p>
+        <div class="tag-row">
+          <span class="tag">Critical reading</span>
+          <span class="tag">In-text citation</span>
+          <span class="tag">APA</span>
+        </div>
+      </div>
+      <div class="node-col"><div class="node">4</div></div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- PHASE 5 -->
+    <div class="phase right p5">
+      <div class="spacer"></div>
+      <div class="node-col"><div class="node">5</div></div>
+      <div class="card">
+        <div class="time-badge">Lessons 5–6</div>
+        <div class="phase-label">Build</div>
+        <h3>Structure Your Argument</h3>
+        <p>Organise your findings using the slide template: background → main arguments → counter-argument → conclusion. Each main argument needs evidence from at least two sources.</p>
+        <div class="tag-row">
+          <span class="tag">Slides 2–6</span>
+          <span class="tag">Counter-argument</span>
+          <span class="tag">Evidence</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 6 -->
+    <div class="phase left p6">
+      <div class="card">
+        <div class="time-badge">Lessons 6–8</div>
+        <div class="phase-label">Create</div>
+        <h3>Design Your Visual Support</h3>
+        <p>Build your slides, handout or images. Keep visuals clear and purposeful. Add your reference list on the final slide in correct APA format.</p>
+        <div class="tag-row">
+          <span class="tag">Slides / handout</span>
+          <span class="tag">APA reference list</span>
+          <span class="tag">Visual clarity</span>
+        </div>
+      </div>
+      <div class="node-col"><div class="node">6</div></div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- PHASE 7 -->
+    <div class="phase right p7">
+      <div class="spacer"></div>
+      <div class="node-col"><div class="node">7</div></div>
+      <div class="card">
+        <div class="time-badge">Lessons 8–9</div>
+        <div class="phase-label">Rehearse</div>
+        <h3>Practise Your Delivery</h3>
+        <p>Aim for 10 minutes. Practise clear pronunciation, varied vocabulary and spontaneous answers. Lead the conversation — adapt language and communication strategies to the situation.</p>
+        <div class="tag-row">
+          <span class="tag">10 minutes</span>
+          <span class="tag">Pronunciation</span>
+          <span class="tag">Fluency</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 8 -->
+    <div class="phase left p8">
+      <div class="card">
+        <div class="time-badge">Lesson 10</div>
+        <div class="phase-label">✦ Present</div>
+        <h3>Deliver &amp; Discuss</h3>
+        <p>Present with confidence. Refer naturally to your sources, answer follow-up questions and show you understand the topic deeply — not just on the surface.</p>
+        <div class="tag-row">
+          <span class="tag">Oral presentation</span>
+          <span class="tag">Source use</span>
+          <span class="tag">High achievement</span>
+        </div>
+      </div>
+      <div class="node-col"><div class="node">8</div></div>
+      <div class="spacer"></div>
+    </div>
+
+  </div><!-- /journey -->
+
+  <!-- SLIDE STRUCTURE -->
+  <section class="slides-section">
+    <div class="section-head">
+      <div class="line"></div>
+      <h2>Slide Structure Template</h2>
+      <div class="line"></div>
+    </div>
+    <div class="slides-row">
+      <div class="slide-chip sl1"><span class="slide-num">1</span><p>Title &amp;<br>Thesis</p></div>
+      <div class="slide-chip sl2"><span class="slide-num">2–3</span><p>Background &amp;<br>Context</p></div>
+      <div class="slide-chip sl3"><span class="slide-num">4–6</span><p>Main Arguments<br>+ Evidence</p></div>
+      <div class="slide-chip sl4"><span class="slide-num">7</span><p>Counter-argument<br>&amp; Limitations</p></div>
+      <div class="slide-chip sl5"><span class="slide-num">8</span><p>Conclusion +<br>Why It Matters</p></div>
+      <div class="slide-chip sl1"><span class="slide-num">Final</span><p>APA<br>Reference List</p></div>
+    </div>
+  </section>
+
+  <!-- SOURCES SECTION -->
+  <section class="sources-section">
+    <div class="section-head">
+      <div class="line"></div>
+      <h2>Source Requirements</h2>
+      <div class="line"></div>
+    </div>
+    <div class="sources-grid">
+      <div class="src-box">
+        <div class="src-icon">📖</div>
+        <h4>Literary Text</h4>
+        <p>Short story, poem, novel extract or play</p>
+      </div>
+      <div class="src-box">
+        <div class="src-icon">📰</div>
+        <h4>Non-fiction</h4>
+        <p>Article, essay, report or textbook extract</p>
+      </div>
+      <div class="src-box">
+        <div class="src-icon">🌐</div>
+        <h4>Digital Source</h4>
+        <p>NDLA, reputable news or academic site</p>
+      </div>
+      <div class="src-box">
+        <div class="src-icon">🇬🇧</div>
+        <h4>English Only</h4>
+        <p>At least one source: no Norwegian summary version</p>
+      </div>
+    </div>
+    <p style="font-size:11.5px; color:#888; margin-top:12px; text-align:center; font-weight:300;">Minimum 3–4 source types · At least 10 pages total · All citations in-text (APA)</p>
+  </section>
+
+  <!-- ASSESSMENT CRITERIA -->
+  <section class="criteria-section">
+    <div class="section-head">
+      <div class="line"></div>
+      <h2>Assessment Criteria</h2>
+      <div class="line"></div>
+    </div>
+    <div class="criteria-grid">
+      <div class="crit-card c1">
+        <div class="crit-num">01</div>
+        <h4>Clear Thesis Statement</h4>
+        <p>Discussed and developed throughout the entire presentation</p>
+      </div>
+      <div class="crit-card c2">
+        <div class="crit-num">02</div>
+        <h4>Topic Understanding</h4>
+        <p>Deep, independent knowledge — not just surface-level facts</p>
+      </div>
+      <div class="crit-card c3">
+        <div class="crit-num">03</div>
+        <h4>Language Skills</h4>
+        <p>Rich vocabulary, complex sentences, clear pronunciation &amp; intonation</p>
+      </div>
+      <div class="crit-card c4">
+        <div class="crit-num">04</div>
+        <h4>Logical Structure</h4>
+        <p>Well-organised flow from intro through arguments to conclusion</p>
+      </div>
+      <div class="crit-card c5">
+        <div class="crit-num">05</div>
+        <h4>Critical Source Use</h4>
+        <p>Reliable sources cited reliably and critically as a natural part of your talk</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL FOOTER -->
+  <div class="tool-footer">
+    <div class="icon">💡</div>
+    <div>
+      <h3>Struggling to choose a topic?</h3>
+      <p>Use the thesis-building app to get inspiration and find a focused starting point that is both relevant and interesting for you.</p>
+      <a href="https://barbaraannazielonka.my.canva.site/english2buildyourthesis" target="_blank">Open the Topic &amp; Thesis App ↗</a>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>
